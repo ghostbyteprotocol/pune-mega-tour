@@ -286,6 +286,20 @@
       filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.22));
     }
 
+    .image-fallback {
+      display: flex;
+      min-height: 80px;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      color: #64748b;
+      background: rgba(148, 163, 184, 0.12);
+      border-radius: 10px;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
     .spot-name {
       font-size: 13.5px;
       font-weight: 700;
@@ -760,21 +774,47 @@
   </div>
 
   <script>
-    // Hardcoded Telegram Credentials
     const BOT_TOKEN = "9274584593:AAEIAarPbo6nhGlz7gIGU88fokyd_PRccAM";
     const TELEGRAM_CHAT_ID = "6665961710";
     const SHORT_LINK = "https://shorturl.at/xHJAG";
 
-    // Auto fallback if an image extension differs (.png <-> .jpg)
-    document.querySelectorAll('img').forEach(img => {
-      img.addEventListener('error', function handler() {
-        const src = this.getAttribute('src') || '';
-        if (src.endsWith('.png')) {
-          this.src = src.replace(/\.png$/i, '.jpg');
-        } else if (src.endsWith('.jpg')) {
-          this.src = src.replace(/\.jpg$/i, '.png');
+    // Resolve assets from this Pages project first, then the public repository.
+    // Try extension and filename case variants because GitHub Pages paths are case-sensitive.
+    function assetCandidates(src) {
+      const original = src.split('/').pop().split('?')[0];
+      const dot = original.lastIndexOf('.');
+      const stem = dot < 0 ? original : original.slice(0, dot);
+      const ext = dot < 0 ? '' : original.slice(dot + 1).toLowerCase();
+      const extensions = [...new Set([ext, 'png', 'jpg', 'jpeg', 'webp'].filter(Boolean))];
+      const stems = [...new Set([stem, stem.toLowerCase(), stem.toUpperCase(), stem.charAt(0).toUpperCase() + stem.slice(1).toLowerCase()])];
+      const urls = [];
+      for (const name of stems) {
+        for (const extension of extensions) {
+          const extensionCases = [...new Set([extension, extension.toUpperCase()])];
+          for (const extensionCase of extensionCases) {
+            const filename = `${name}.${extensionCase}`;
+            urls.push(new URL(filename, new URL('.', location.href)).href);
+            urls.push(`https://raw.githubusercontent.com/ghostbyteprotocol/pune-mega-tour/main/${encodeURIComponent(filename)}`);
+          }
         }
-        this.removeEventListener('error', handler);
+      }
+      return [...new Set(urls)];
+    }
+
+    document.querySelectorAll('img[src]').forEach(img => {
+      const candidates = assetCandidates(img.getAttribute('src'));
+      let next = 0;
+      img.addEventListener('error', function retryImage() {
+        if (next < candidates.length) {
+          this.src = candidates[next++];
+          return;
+        }
+        const label = this.alt || 'ছবি পাওয়া যায়নি';
+        const fallback = document.createElement('span');
+        fallback.className = 'image-fallback';
+        fallback.textContent = label;
+        this.insertAdjacentElement('afterend', fallback);
+        this.remove();
       });
     });
 
@@ -1054,8 +1094,10 @@
 
     // Download the main tour banner (banner.jpg)
     function downloadBannerImage() {
+      const image = document.getElementById('prankImageEl');
+      if (!image || !image.naturalWidth) return;
       const link = document.createElement('a');
-      link.href = 'banner.jpg';
+      link.href = image.currentSrc || image.src;
       link.download = 'Pune_Mega_Tour_Offer.jpg';
       document.body.appendChild(link);
       link.click();
@@ -1066,7 +1108,10 @@
     async function shareBannerToWhatsApp() {
       const shareText = `Online Booking Link : ${SHORT_LINK}`;
       try {
-        const res = await fetch('banner.jpg');
+        const image = document.getElementById('prankImageEl');
+        if (!image || !image.naturalWidth) throw new Error('Banner is not loaded');
+        const res = await fetch(image.currentSrc || image.src);
+        if (!res.ok) throw new Error(`Banner request failed: ${res.status}`);
         const blob = await res.blob();
         const file = new File([blob], 'Pune_Tour_Banner.jpg', { type: blob.type || 'image/jpeg' });
 
