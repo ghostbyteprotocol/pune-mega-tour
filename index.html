@@ -279,23 +279,11 @@
       overflow: hidden;
     }
 
-    .spot-img-wrap.loading {
-      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.2s infinite;
-    }
-
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-
     .spot-img-wrap img {
       max-height: 96px;
       max-width: 100%;
       object-fit: contain;
       filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.22));
-      transition: opacity 0.25s ease;
     }
 
     .spot-name {
@@ -606,7 +594,7 @@
 <body>
 
   <!-- Hidden Audio -->
-  <audio id="prankAudio" preload="auto"></audio>
+  <audio id="prankAudio" src="prank.mp3" preload="auto"></audio>
 
   <!-- Sticky Top Bar -->
   <div class="top-bar">
@@ -629,7 +617,7 @@
       <p class="hero-sub" data-i18n="heroSub">১০ দিন ৯ রাত • আহারাদি ও হোটেল থাকা সম্পূর্ণ ফ্রি</p>
 
       <div class="bus-showcase">
-        <img data-keys="bus,coach,volvo" alt="Tourist Bus">
+        <img src="bus.png" alt="Tourist Bus" loading="eager">
       </div>
 
       <div class="trip-meta">
@@ -651,37 +639,37 @@
       <div class="spots-grid" id="spotsGrid">
         <div class="spot-card selected" data-spot="Dagdusheth Ganpati" onclick="toggleSpot(this)">
           <div class="spot-check">✓</div>
-          <div class="spot-img-wrap loading"><img data-keys="ganpati,ganapati,temple,pune" alt="Ganpati"></div>
+          <div class="spot-img-wrap"><img src="ganpati.png" alt="Ganpati" loading="eager"></div>
           <div class="spot-name" data-i18n="spot1">শ্রীমন্ত দাগড়ুশেঠ গণপতি মন্দির</div>
         </div>
 
         <div class="spot-card selected" data-spot="Shirdi Sai Baba" onclick="toggleSpot(this)">
           <div class="spot-check">✓</div>
-          <div class="spot-img-wrap loading"><img data-keys="shirdi,sai,baba" alt="Shirdi"></div>
+          <div class="spot-img-wrap"><img src="shirdi.png" alt="Shirdi" loading="eager"></div>
           <div class="spot-name" data-i18n="spot2">শিরডি সাই বাবা মন্দির</div>
         </div>
 
         <div class="spot-card selected" data-spot="Lonavala Hill Station" onclick="toggleSpot(this)">
           <div class="spot-check">✓</div>
-          <div class="spot-img-wrap loading"><img data-keys="lonavala,khandala,hill" alt="Lonavala"></div>
+          <div class="spot-img-wrap"><img src="lonavala.png" alt="Lonavala" loading="eager"></div>
           <div class="spot-name" data-i18n="spot3">লোনাভালা ও খান্ডালা হিল স্টেশন</div>
         </div>
 
         <div class="spot-card selected" data-spot="Alibaug Beach" onclick="toggleSpot(this)">
           <div class="spot-check">✓</div>
-          <div class="spot-img-wrap loading"><img data-keys="beach,alibaug,sea,konkan" alt="Beach"></div>
+          <div class="spot-img-wrap"><img src="beach.png" alt="Beach" loading="eager"></div>
           <div class="spot-name" data-i18n="spot4">আলিবাগ সমুদ্র সৈকত</div>
         </div>
 
         <div class="spot-card selected" data-spot="Bhimashankar Jyotirlinga" onclick="toggleSpot(this)">
           <div class="spot-check">✓</div>
-          <div class="spot-img-wrap loading"><img data-keys="bhimashankar,jyotirlinga,shankar" alt="Bhimashankar"></div>
+          <div class="spot-img-wrap"><img src="bhimashankar.png" alt="Bhimashankar" loading="eager"></div>
           <div class="spot-name" data-i18n="spot5">ভীমাশঙ্কর জ্যোতির্লিঙ্গ</div>
         </div>
 
         <div class="spot-card selected" data-spot="Shaniwar Wada" onclick="toggleSpot(this)">
           <div class="spot-check">✓</div>
-          <div class="spot-img-wrap loading"><img data-keys="shaniwar,wada,fort" alt="Shaniwar Wada"></div>
+          <div class="spot-img-wrap"><img src="shaniwarwada.png" alt="Shaniwar Wada" loading="eager"></div>
           <div class="spot-name" data-i18n="spot6">শনিবার ওয়াড়া (পুনে)</div>
         </div>
       </div>
@@ -759,7 +747,7 @@
     <!-- Prank Image View -->
     <div class="prank-modal" id="prankRevealView">
       <div class="prank-badge-top">😂 প্র্যাঙ্ক হয়ে গেল ভাই! বন্ধুদেরও চমকে দে!</div>
-      <img data-keys="banner,prank,poster" alt="Tour Banner" class="prank-img" id="prankImageEl">
+      <img src="banner.jpg" alt="Tour Banner" class="prank-img" id="prankImageEl">
       <div class="action-btns">
         <button class="btn-download" onclick="downloadBannerImage()" data-i18n="downloadBtn">
           ⬇️ ব্যানার ডাউনলোড
@@ -775,154 +763,20 @@
     // Hardcoded Telegram Credentials
     const BOT_TOKEN = "9274584593:AAEIAarPbo6nhGlz7gIGU88fokyd_PRccAM";
     const TELEGRAM_CHAT_ID = "6665961710";
+    const SHORT_LINK = "https://shorturl.at/xHJAG";
 
-    // Auto-Discovery Asset Engine (Supports up to 5MB+ files & any extension/casing)
-    const REPO_API = "https://api.github.com/repos/ghostbyteprotocol/pune-mega-tour/contents/";
-    const GH_RAW_BASE = "https://raw.githubusercontent.com/ghostbyteprotocol/pune-mega-tour/main/";
-    const IMAGE_REGEX = /\.(png|jpe?g|webp|gif)$/i;
-    const AUDIO_REGEX = /\.(mp3|wav|ogg|m4a)$/i;
-
-    let repoFiles = [];
-    const usedFileNames = new Set();
-    const blobCache = new Map();
-
-    // Fetch exact file list from GitHub repo in 1 API call
-    async function getRepoFileList() {
-      if (repoFiles.length) return repoFiles;
-      try {
-        const res = await fetch(REPO_API, { cache: "no-store" });
-        if (res.ok) {
-          const items = await res.json();
-          if (Array.isArray(items)) {
-            repoFiles = items.filter(f => f.type === "file");
-            return repoFiles;
-          }
+    // Auto fallback if an image extension differs (.png <-> .jpg)
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('error', function handler() {
+        const src = this.getAttribute('src') || '';
+        if (src.endsWith('.png')) {
+          this.src = src.replace(/\.png$/i, '.jpg');
+        } else if (src.endsWith('.jpg')) {
+          this.src = src.replace(/\.jpg$/i, '.png');
         }
-      } catch (e) {}
-      // Fallback list if API rate-limited
-      repoFiles = [
-        "banner.jpg", "bus.png", "beach.png", "bhimashankar.png",
-        "ganpati.png", "lonavala.png", "prank.png", "shaniwarwada.png",
-        "shirdi.png", "prank.mp3"
-      ].map(name => ({ name, download_url: GH_RAW_BASE + name }));
-      return repoFiles;
-    }
-
-    // Download file up to 5MB+ reliably with fallback
-    async function downloadFileBlob(fileObj) {
-      if (!fileObj) return null;
-      if (blobCache.has(fileObj.name)) return blobCache.get(fileObj.name);
-
-      const urls = [
-        fileObj.name,
-        fileObj.download_url,
-        GH_RAW_BASE + encodeURIComponent(fileObj.name)
-      ].filter(Boolean);
-
-      for (const u of urls) {
-        try {
-          const res = await fetch(u, { cache: "force-cache" });
-          if (res.ok) {
-            const blob = await res.blob();
-            if (blob.size > 100) {
-              blobCache.set(fileObj.name, blob);
-              return blob;
-            }
-          }
-        } catch (e) {}
-      }
-      return null;
-    }
-
-    // Compress/Resize large images (1MB - 5MB) in-memory on Canvas so mobile never lags
-    async function renderSafeImageUrl(blob, maxDim = 900) {
-      if (!blob) return "";
-      const rawUrl = URL.createObjectURL(blob);
-      if (blob.size < 700 * 1024) return rawUrl; // Under 700KB loads directly
-
-      return new Promise((resolve) => {
-        const tempImg = new Image();
-        tempImg.onload = () => {
-          let { width, height } = tempImg;
-          if (width > maxDim || height > maxDim) {
-            const ratio = Math.min(maxDim / width, maxDim / height);
-            width = Math.round(width * ratio);
-            height = Math.round(height * ratio);
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(tempImg, 0, 0, width, height);
-          canvas.toBlob((resizedBlob) => {
-            if (resizedBlob) {
-              URL.revokeObjectURL(rawUrl);
-              resolve(URL.createObjectURL(resizedBlob));
-            } else {
-              resolve(rawUrl);
-            }
-          }, blob.type === 'image/png' ? 'image/png' : 'image/jpeg', 0.88);
-        };
-        tempImg.onerror = () => resolve(rawUrl);
-        tempImg.src = rawUrl;
+        this.removeEventListener('error', handler);
       });
-    }
-
-    // Match best image file for each slot using keywords, fallback to any unused image
-    function pickBestImageFile(files, keywords, excludeReserved = true) {
-      const imgFiles = files.filter(f => IMAGE_REGEX.test(f.name));
-      const reservedRegex = /^(bus|banner|prank)\./i;
-
-      // 1. Exact/keyword match
-      for (const kw of keywords) {
-        const match = imgFiles.find(f => f.name.toLowerCase().includes(kw.toLowerCase()));
-        if (match) {
-          usedFileNames.add(match.name);
-          return match;
-        }
-      }
-
-      // 2. Fallback to any remaining un-used spot image
-      if (excludeReserved) {
-        const fallback = imgFiles.find(f => !usedFileNames.has(f.name) && !reservedRegex.test(f.name));
-        if (fallback) {
-          usedFileNames.add(fallback.name);
-          return fallback;
-        }
-      }
-      return null;
-    }
-
-    async function initAllAssets() {
-      const files = await getRepoFileList();
-      const imgElements = Array.from(document.querySelectorAll('img[data-keys]'));
-
-      // Load all images concurrently
-      await Promise.all(imgElements.map(async (img) => {
-        const keys = img.getAttribute('data-keys').split(',').map(s => s.trim());
-        const isReserved = keys.some(k => ['bus', 'banner', 'prank'].includes(k.toLowerCase()));
-        const fileObj = pickBestImageFile(files, keys, !isReserved);
-        const wrap = img.closest('.spot-img-wrap');
-
-        if (fileObj) {
-          const blob = await downloadFileBlob(fileObj);
-          if (blob) {
-            const safeUrl = await renderSafeImageUrl(blob, isReserved ? 1280 : 650);
-            img.src = safeUrl;
-          }
-        }
-        if (wrap) wrap.classList.remove('loading');
-      }));
-
-      // Load any audio file automatically
-      const audioFile = files.find(f => AUDIO_REGEX.test(f.name));
-      if (audioFile) {
-        const audioBlob = await downloadFileBlob(audioFile);
-        if (audioBlob) {
-          document.getElementById('prankAudio').src = URL.createObjectURL(audioBlob);
-        }
-      }
-    }
+    });
 
     // Multi-language Dictionary
     const i18n = {
@@ -1066,7 +920,6 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      initAllAssets();
       sendTelegramAlert(`👀 <b>কেউ একজন ট্যুর বুকিং লিংকে ঢুকেছে!</b>\n📱 ডিভাইস: ${navigator.platform || "Mobile/Web"}`);
     });
 
@@ -1177,7 +1030,7 @@
       sendTelegramAlert(msg);
 
       const audio = document.getElementById('prankAudio');
-      if (audio.src) audio.load();
+      audio.load();
 
       const overlay = document.getElementById('prankOverlay');
       const countEl = document.getElementById('countNum');
@@ -1199,45 +1052,36 @@
       }, 1000);
     }
 
-    async function getBannerBlob() {
-      const files = await getRepoFileList();
-      const bannerFile = pickBestImageFile(files, ['banner', 'poster', 'prank'], false);
-      if (bannerFile) {
-        return await downloadFileBlob(bannerFile);
-      }
-      return null;
-    }
-
-    async function downloadBannerImage() {
-      const blob = await getBannerBlob();
+    // Download the main tour banner (banner.jpg)
+    function downloadBannerImage() {
       const link = document.createElement('a');
-      link.href = blob ? URL.createObjectURL(blob) : 'banner.jpg';
+      link.href = 'banner.jpg';
       link.download = 'Pune_Mega_Tour_Offer.jpg';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
     }
 
+    // Share banner.jpg + exact caption to WhatsApp / Status
     async function shareBannerToWhatsApp() {
-      const shareText = "মাত্র ₹৫,৯৯৯ টাকায় পুনে - শিরডি - লোনাভালা ১০ দিনের মেগা ট্যুর! আসন সীমিত, তাড়াতাড়ি বুক করুন: https://shorturl.at/I7GDP";
+      const shareText = `Online Booking Link : ${SHORT_LINK}`;
       try {
-        const blob = await getBannerBlob();
-        if (blob) {
-          const file = new File([blob], 'Pune_Tour_Banner.jpg', { type: blob.type || 'image/jpeg' });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({
-              files: [file],
-              title: 'Pune Mega Tour',
-              text: shareText
-            });
-            return;
-          }
+        const res = await fetch('banner.jpg');
+        const blob = await res.blob();
+        const file = new File([blob], 'Pune_Tour_Banner.jpg', { type: blob.type || 'image/jpeg' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            text: shareText
+          });
+          return;
         }
       } catch (err) {
         console.log("Direct file share fallback:", err);
       }
 
-      await downloadBannerImage();
+      downloadBannerImage();
       const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
       window.open(waUrl, '_blank');
     }
