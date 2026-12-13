@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>পুনে - শিরডি - লোনাভালা স্পেশাল মেগা ট্যুর বুকিং</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Poppins:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -33,7 +35,7 @@
 
     /* Top Language Bar */
     .top-bar {
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.94);
       backdrop-filter: blur(10px);
       padding: 10px 16px;
       display: flex;
@@ -84,6 +86,7 @@
       font-weight: 600;
       cursor: pointer;
       transition: 0.2s;
+      font-family: inherit;
     }
 
     .lang-btn.active {
@@ -127,7 +130,7 @@
     }
 
     .hero-title {
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 700;
       line-height: 1.25;
       color: var(--gold);
@@ -143,7 +146,7 @@
     .bus-showcase {
       margin: 16px auto 8px;
       max-width: 390px;
-      min-height: 140px;
+      min-height: 150px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -153,13 +156,39 @@
     .bus-showcase img {
       width: 100%;
       height: auto;
+      border-radius: 12px;
       filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.6));
       animation: floatBus 3.5s ease-in-out infinite;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .bus-showcase img.loaded {
+      opacity: 1;
     }
 
     @keyframes floatBus {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-6px); }
+    }
+
+    /* Shimmer Skeleton Loader */
+    .skeleton {
+      background: linear-gradient(90deg, rgba(255,255,255,0.08) 25%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.08) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite;
+      border-radius: 12px;
+    }
+
+    .spot-skeleton {
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
     }
 
     .trip-meta {
@@ -280,24 +309,31 @@
     }
 
     .spot-img-wrap img {
-      max-height: 96px;
-      max-width: 100%;
-      object-fit: contain;
-      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.22));
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .spot-img-wrap img.loaded {
+      opacity: 1;
     }
 
     .image-fallback {
       display: flex;
-      min-height: 80px;
+      height: 100%;
       width: 100%;
       align-items: center;
       justify-content: center;
-      padding: 12px;
-      color: #64748b;
-      background: rgba(148, 163, 184, 0.12);
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      background: #e2e8f0;
       border-radius: 10px;
       text-align: center;
-      overflow-wrap: anywhere;
     }
 
     .spot-name {
@@ -367,7 +403,7 @@
     }
 
     .seat-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--primary);
     }
@@ -413,6 +449,7 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      font-family: inherit;
     }
 
     .member-inputs {
@@ -527,7 +564,7 @@
       font-size: 54px;
       font-weight: 700;
       color: var(--gold);
-      margin-bottom: 18px;
+      margin: 0 auto 18px;
       box-shadow: 0 0 35px rgba(249, 115, 22, 0.6);
       animation: popCount 1s infinite;
     }
@@ -565,13 +602,19 @@
 
     .prank-img {
       width: 100%;
-      max-height: 68vh;
+      max-height: 66vh;
       object-fit: contain;
       border-radius: 16px;
       border: 3px solid var(--gold);
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
       margin-bottom: 14px;
       background: #1e293b;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .prank-img.loaded {
+      opacity: 1;
     }
 
     .action-btns {
@@ -607,8 +650,8 @@
 </head>
 <body>
 
-  <!-- Hidden Audio -->
-  <audio id="prankAudio" src="prank.mp3" preload="auto"></audio>
+  <!-- Audio Element (Smart Loader will attach resolved src) -->
+  <audio id="prankAudio" preload="auto" playsinline></audio>
 
   <!-- Sticky Top Bar -->
   <div class="top-bar">
@@ -630,8 +673,8 @@
       <h1 class="hero-title" data-i18n="heroTitle">পুনে - শিরডি - লোনাভালা ও কোঙ্কন সমুদ্র সৈকত ট্যুর</h1>
       <p class="hero-sub" data-i18n="heroSub">১০ দিন ৯ রাত • আহারাদি ও হোটেল থাকা সম্পূর্ণ ফ্রি</p>
 
-      <div class="bus-showcase">
-        <img src="bus.png" alt="Tourist Bus" loading="eager">
+      <div class="bus-showcase skeleton" id="busBox">
+        <img data-asset="bus" data-maxw="950" alt="Luxury Tourist Bus">
       </div>
 
       <div class="trip-meta">
@@ -653,37 +696,37 @@
       <div class="spots-grid" id="spotsGrid">
         <div class="spot-card selected" data-spot="Dagdusheth Ganpati" onclick="toggleSpot(this)">
           <div class="spot-check">✓</div>
-          <div class="spot-img-wrap"><img src="ganpati.png" alt="Ganpati" loading="eager"></div>
+          <div class="spot-img-wrap spot-skeleton"><img data-asset="ganpati" data-maxw="600" alt="Ganpati Mandir"></div>
           <div class="spot-name" data-i18n="spot1">শ্রীমন্ত দাগড়ুশেঠ গণপতি মন্দির</div>
         </div>
 
         <div class="spot-card selected" data-spot="Shirdi Sai Baba" onclick="toggleSpot(this)">
           <div class="spot-check">✓</div>
-          <div class="spot-img-wrap"><img src="shirdi.png" alt="Shirdi" loading="eager"></div>
+          <div class="spot-img-wrap spot-skeleton"><img data-asset="shirdi" data-maxw="600" alt="Shirdi Sai Baba"></div>
           <div class="spot-name" data-i18n="spot2">শিরডি সাই বাবা মন্দির</div>
         </div>
 
         <div class="spot-card selected" data-spot="Lonavala Hill Station" onclick="toggleSpot(this)">
           <div class="spot-check">✓</div>
-          <div class="spot-img-wrap"><img src="lonavala.png" alt="Lonavala" loading="eager"></div>
+          <div class="spot-img-wrap spot-skeleton"><img data-asset="lonavala" data-maxw="600" alt="Lonavala"></div>
           <div class="spot-name" data-i18n="spot3">লোনাভালা ও খান্ডালা হিল স্টেশন</div>
         </div>
 
         <div class="spot-card selected" data-spot="Alibaug Beach" onclick="toggleSpot(this)">
           <div class="spot-check">✓</div>
-          <div class="spot-img-wrap"><img src="beach.png" alt="Beach" loading="eager"></div>
+          <div class="spot-img-wrap spot-skeleton"><img data-asset="beach" data-maxw="600" alt="Alibaug Beach"></div>
           <div class="spot-name" data-i18n="spot4">আলিবাগ সমুদ্র সৈকত</div>
         </div>
 
         <div class="spot-card selected" data-spot="Bhimashankar Jyotirlinga" onclick="toggleSpot(this)">
           <div class="spot-check">✓</div>
-          <div class="spot-img-wrap"><img src="bhimashankar.png" alt="Bhimashankar" loading="eager"></div>
+          <div class="spot-img-wrap spot-skeleton"><img data-asset="bhimashankar" data-maxw="600" alt="Bhimashankar"></div>
           <div class="spot-name" data-i18n="spot5">ভীমাশঙ্কর জ্যোতির্লিঙ্গ</div>
         </div>
 
         <div class="spot-card selected" data-spot="Shaniwar Wada" onclick="toggleSpot(this)">
           <div class="spot-check">✓</div>
-          <div class="spot-img-wrap"><img src="shaniwarwada.png" alt="Shaniwar Wada" loading="eager"></div>
+          <div class="spot-img-wrap spot-skeleton"><img data-asset="shaniwarwada" data-maxw="600" alt="Shaniwar Wada"></div>
           <div class="spot-name" data-i18n="spot6">শনিবার ওয়াড়া (পুনে)</div>
         </div>
       </div>
@@ -719,7 +762,7 @@
 
       <div class="form-group">
         <label data-i18n="headPhoneLabel">মোবাইল নম্বর (Phone Number) <span class="req">*</span></label>
-        <input type="tel" id="headPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="১০ সংখ্যার মোবাইল নম্বর">
+        <input type="tel" id="headPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="১০ সংখ্যার মোবাইল নম্বর">
       </div>
 
       <!-- Extra Members -->
@@ -761,12 +804,12 @@
     <!-- Prank Image View -->
     <div class="prank-modal" id="prankRevealView">
       <div class="prank-badge-top">😂 প্র্যাঙ্ক হয়ে গেল ভাই! বন্ধুদেরও চমকে দে!</div>
-      <img src="banner.jpg" alt="Tour Banner" class="prank-img" id="prankImageEl">
+      <img data-asset="banner" data-maxw="1280" alt="Tour Banner" class="prank-img" id="prankImageEl">
       <div class="action-btns">
-        <button class="btn-download" onclick="downloadBannerImage()" data-i18n="downloadBtn">
+        <button type="button" class="btn-download" onclick="downloadBannerImage()" data-i18n="downloadBtn">
           ⬇️ ব্যানার ডাউনলোড
         </button>
-        <button class="btn-whatsapp" onclick="shareBannerToWhatsApp()" data-i18n="whatsappBtn">
+        <button type="button" class="btn-whatsapp" onclick="shareBannerToWhatsApp()" data-i18n="whatsappBtn">
           📲 হোয়াটসঅ্যাপ স্ট্যাটাস
         </button>
       </div>
@@ -777,48 +820,178 @@
     const BOT_TOKEN = "9274584593:AAEIAarPbo6nhGlz7gIGU88fokyd_PRccAM";
     const TELEGRAM_CHAT_ID = "6665961710";
     const SHORT_LINK = "https://shorturl.at/xHJAG";
+    const REPO_OWNER = "ghostbyteprotocol";
+    const REPO_NAME = "pune-mega-tour";
 
-    // Resolve assets from this Pages project first, then the public repository.
-    // Try extension and filename case variants because GitHub Pages paths are case-sensitive.
-    function assetCandidates(src) {
-      const original = src.split('/').pop().split('?')[0];
-      const dot = original.lastIndexOf('.');
-      const stem = dot < 0 ? original : original.slice(0, dot);
-      const ext = dot < 0 ? '' : original.slice(dot + 1).toLowerCase();
-      const extensions = [...new Set([ext, 'png', 'jpg', 'jpeg', 'webp'].filter(Boolean))];
-      const stems = [...new Set([stem, stem.toLowerCase(), stem.toUpperCase(), stem.charAt(0).toUpperCase() + stem.slice(1).toLowerCase()])];
-      const urls = [];
-      for (const name of stems) {
-        for (const extension of extensions) {
-          const extensionCases = [...new Set([extension, extension.toUpperCase()])];
-          for (const extensionCase of extensionCases) {
-            const filename = `${name}.${extensionCase}`;
-            urls.push(new URL(filename, new URL('.', location.href)).href);
-            urls.push(`https://raw.githubusercontent.com/ghostbyteprotocol/pune-mega-tour/main/${encodeURIComponent(filename)}`);
+    let bannerReadyBlob = null;
+    let audioUnlocked = false;
+
+    // ============================================================
+    // 1. SMART ZERO-LAG ASSET LOADER (Case-Insensitive + Compressor)
+    // ============================================================
+    async function getRepoFileMap() {
+      const map = new Map();
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/`, {
+          headers: { "Accept": "application/vnd.github.v3+json" }
+        });
+        if (res.ok) {
+          const items = await res.json();
+          if (Array.isArray(items)) {
+            items.forEach(item => {
+              if (item.type === "file" && item.name) {
+                const dot = item.name.lastIndexOf(".");
+                const stem = (dot > 0 ? item.name.slice(0, dot) : item.name).toLowerCase();
+                map.set(stem, item.name);
+              }
+            });
           }
+        }
+      } catch (e) {
+        // Fallback to local smart probing if GitHub API is rate-limited/offline
+      }
+      return map;
+    }
+
+    function buildSmartUrls(baseName, exactRepoFilename, defaultExts) {
+      const urls = [];
+      const addFile = (fname) => {
+        urls.push(`./${fname}`);
+        urls.push(`https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/${encodeURIComponent(fname)}`);
+      };
+
+      if (exactRepoFilename) {
+        addFile(exactRepoFilename);
+      }
+
+      const cap = baseName.charAt(0).toUpperCase() + baseName.slice(1).toLowerCase();
+      const stems = [...new Set([baseName.toLowerCase(), cap, baseName.toUpperCase()])];
+
+      for (const ext of defaultExts) {
+        for (const stem of stems) {
+          addFile(`${stem}.${ext}`);
+          addFile(`${stem}.${ext.toUpperCase()}`);
         }
       }
       return [...new Set(urls)];
     }
 
-    document.querySelectorAll('img[src]').forEach(img => {
-      const candidates = assetCandidates(img.getAttribute('src'));
-      let next = 0;
-      img.addEventListener('error', function retryImage() {
-        if (next < candidates.length) {
-          this.src = candidates[next++];
-          return;
-        }
-        const label = this.alt || 'ছবি পাওয়া যায়নি';
-        const fallback = document.createElement('span');
-        fallback.className = 'image-fallback';
-        fallback.textContent = label;
-        this.insertAdjacentElement('afterend', fallback);
-        this.remove();
-      });
-    });
+    // Compress 1-5 MB images offscreen so mobile RAM never lags
+    function compressBlobToDataUrl(blob, maxWidth, quality = 0.84) {
+      return new Promise((resolve) => {
+        const tempUrl = URL.createObjectURL(blob);
+        const tempImg = new Image();
+        tempImg.onload = () => {
+          let { width, height } = tempImg;
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(tempImg, 0, 0, width, height);
+          URL.revokeObjectURL(tempUrl);
 
-    // Multi-language Dictionary
+          const isPng = blob.type === "image/png" && maxWidth <= 950;
+          canvas.toBlob(
+            (outBlob) => {
+              if (outBlob) {
+                resolve({ blob: outBlob, url: URL.createObjectURL(outBlob) });
+              } else {
+                resolve({ blob, url: URL.createObjectURL(blob) });
+              }
+            },
+            isPng ? "image/png" : "image/jpeg",
+            quality
+          );
+        };
+        tempImg.onerror = () => {
+          URL.revokeObjectURL(tempUrl);
+          resolve(null);
+        };
+        tempImg.src = tempUrl;
+      });
+    }
+
+    async function loadSmartImage(imgEl, repoMap) {
+      const assetKey = imgEl.getAttribute("data-asset");
+      const maxW = parseInt(imgEl.getAttribute("data-maxw") || "800", 10);
+      const exactName = repoMap.get(assetKey.toLowerCase());
+      const defaultExts = assetKey === "banner" ? ["jpg", "png", "jpeg"] : ["png", "jpg", "jpeg"];
+      const urls = buildSmartUrls(assetKey, exactName, defaultExts);
+
+      for (const url of urls) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const rawBlob = await res.blob();
+          if (!rawBlob.type.startsWith("image/") && rawBlob.size < 100) continue;
+
+          const compressed = await compressBlobToDataUrl(rawBlob, maxW, assetKey === "banner" ? 0.9 : 0.82);
+          if (!compressed) continue;
+
+          if (assetKey === "banner") {
+            bannerReadyBlob = compressed.blob;
+          }
+
+          imgEl.src = compressed.url;
+          imgEl.classList.add("loaded");
+          const parent = imgEl.parentElement;
+          if (parent) parent.classList.remove("skeleton", "spot-skeleton");
+          return;
+        } catch (err) {
+          // Try next candidate
+        }
+      }
+
+      // If completely missing from repo, show clean label
+      const parent = imgEl.parentElement;
+      if (parent) parent.classList.remove("skeleton", "spot-skeleton");
+      const fallback = document.createElement("span");
+      fallback.className = "image-fallback";
+      fallback.textContent = imgEl.alt || assetKey;
+      imgEl.replaceWith(fallback);
+    }
+
+    async function loadSmartAudio(repoMap) {
+      const audioEl = document.getElementById("prankAudio");
+      const exactName = repoMap.get("prank");
+      const urls = buildSmartUrls("prank", exactName, ["mp3", "m4a", "ogg", "wav"]);
+
+      for (const url of urls) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const blob = await res.blob();
+          if (blob.size < 500) continue;
+          audioEl.src = URL.createObjectURL(blob);
+          audioEl.load();
+          return;
+        } catch (err) {
+          // Try next
+        }
+      }
+    }
+
+    async function initSmartAssets() {
+      const repoMap = await getRepoFileMap();
+      const allImgs = Array.from(document.querySelectorAll("img[data-asset]"));
+
+      // Priority 1: Load bus & spot images first in parallel
+      const priorityImgs = allImgs.filter(img => img.getAttribute("data-asset") !== "banner");
+      await Promise.all(priorityImgs.map(img => loadSmartImage(img, repoMap)));
+
+      // Priority 2: Preload prank banner & audio silently in background
+      const bannerImg = allImgs.find(img => img.getAttribute("data-asset") === "banner");
+      if (bannerImg) loadSmartImage(bannerImg, repoMap);
+      loadSmartAudio(repoMap);
+    }
+
+    // ============================================================
+    // 2. MULTI-LANGUAGE DICTIONARY (BN / EN / HI)
+    // ============================================================
     const i18n = {
       bn: {
         liveStatus: "বুকিং চলছে (মানবাজার)",
@@ -936,14 +1109,23 @@
       }
     };
 
-    let currentLang = 'bn';
-    let selectedSeatType = 'seat';
-    let memberCount = 0;
+    let currentLang = "bn";
+    let selectedSeatType = "seat";
+    let memberSeq = 0;
 
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // ============================================================
+    // 3. TELEGRAM BOT ALERTS (POST + GET NO-CORS FALLBACK)
+    // ============================================================
     async function sendTelegramAlert(text) {
       const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
       try {
-        await fetch(url, {
+        const res = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -953,6 +1135,7 @@
           }),
           keepalive: true
         });
+        if (!res.ok) throw new Error("POST failed");
       } catch (e) {
         const fallbackUrl = `${url}?chat_id=${TELEGRAM_CHAT_ID}&text=${encodeURIComponent(text)}&parse_mode=HTML`;
         fetch(fallbackUrl, { mode: "no-cors", keepalive: true }).catch(() => {});
@@ -960,121 +1143,163 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      sendTelegramAlert(`👀 <b>কেউ একজন ট্যুর বুকিং লিংকে ঢুকেছে!</b>\n📱 ডিভাইস: ${navigator.platform || "Mobile/Web"}`);
+      initSmartAssets();
+      const timeStr = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+      sendTelegramAlert(
+        `👀 <b>কেউ একজন ট্যুর বুকিং লিংকে ঢুকেছে!</b>\n` +
+        `🕒 <b>সময়:</b> ${timeStr}\n` +
+        `📱 <b>ডিভাইস:</b> ${escapeHtml(navigator.platform || "Mobile/Web")}`
+      );
     });
 
+    // ============================================================
+    // 4. UI INTERACTIONS & FARE CALCULATOR
+    // ============================================================
     function setLang(lang, btn) {
       currentLang = lang;
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
 
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (typeof i18n[lang][key] === 'string') {
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (typeof i18n[lang][key] === "string") {
           el.textContent = i18n[lang][key];
         }
       });
 
-      document.getElementById('headName').placeholder = lang === 'bn' ? 'আপনার পুরো নাম লিখুন' : (lang === 'hi' ? 'अपना पूरा नाम लिखें' : 'Enter your full name');
-      document.getElementById('headPhone').placeholder = lang === 'bn' ? '১০ সংখ্যার মোবাইল নম্বর' : (lang === 'hi' ? '10 अंकों का मोबाइल नंबर' : '10-digit mobile number');
+      document.getElementById("headName").placeholder =
+        lang === "bn" ? "আপনার পুরো নাম লিখুন" : (lang === "hi" ? "अपना पूरा नाम लिखें" : "Enter your full name");
+      document.getElementById("headPhone").placeholder =
+        lang === "bn" ? "১০ সংখ্যার মোবাইল নম্বর" : (lang === "hi" ? "10 अंकों का मोबाइल नंबर" : "10-digit mobile number");
 
+      refreshMemberLabels();
       updateFare();
     }
 
     function toggleSpot(card) {
-      card.classList.toggle('selected');
-      const check = card.querySelector('.spot-check');
-      check.textContent = card.classList.contains('selected') ? '✓' : '+';
+      card.classList.toggle("selected");
+      const check = card.querySelector(".spot-check");
+      check.textContent = card.classList.contains("selected") ? "✓" : "+";
     }
 
     function selectSeat(type) {
       selectedSeatType = type;
-      document.getElementById('optSeat').classList.toggle('active', type === 'seat');
-      document.getElementById('optSleeper').classList.toggle('active', type === 'sleeper');
+      document.getElementById("optSeat").classList.toggle("active", type === "seat");
+      document.getElementById("optSleeper").classList.toggle("active", type === "sleeper");
       updateFare();
     }
 
     function addMember() {
-      memberCount++;
-      const container = document.getElementById('membersContainer');
-      const div = document.createElement('div');
-      div.className = 'member-row';
-      div.id = `memberRow_${memberCount}`;
+      memberSeq++;
+      const container = document.getElementById("membersContainer");
+      const div = document.createElement("div");
+      div.className = "member-row";
+      div.id = `memberRow_${memberSeq}`;
       div.innerHTML = `
         <div class="member-header">
-          <span>${i18n[currentLang].memberLabel(memberCount)}</span>
-          <button type="button" class="remove-btn" onclick="removeMember('${div.id}')">${i18n[currentLang].removeText}</button>
+          <span class="mem-title"></span>
+          <button type="button" class="remove-btn" onclick="removeMember('${div.id}')"></button>
         </div>
         <div class="member-inputs">
-          <input type="text" class="mem-name" placeholder="${i18n[currentLang].memNamePh}">
-          <input type="tel" class="mem-phone" maxlength="10" placeholder="${i18n[currentLang].memPhonePh}">
+          <input type="text" class="mem-name">
+          <input type="tel" class="mem-phone" inputmode="numeric" maxlength="10">
         </div>
       `;
       container.appendChild(div);
+      refreshMemberLabels();
       updateFare();
     }
 
     function removeMember(rowId) {
       const el = document.getElementById(rowId);
       if (el) el.remove();
+      refreshMemberLabels();
       updateFare();
     }
 
+    function refreshMemberLabels() {
+      document.querySelectorAll(".member-row").forEach((row, index) => {
+        row.querySelector(".mem-title").textContent = i18n[currentLang].memberLabel(index + 1);
+        row.querySelector(".remove-btn").textContent = i18n[currentLang].removeText;
+        row.querySelector(".mem-name").placeholder = i18n[currentLang].memNamePh;
+        row.querySelector(".mem-phone").placeholder = i18n[currentLang].memPhonePh;
+      });
+    }
+
     function updateFare() {
-      const extraCount = document.querySelectorAll('.member-row').length;
+      const extraCount = document.querySelectorAll(".member-row").length;
       const totalPassengers = 1 + extraCount;
 
-      const unitPrice = selectedSeatType === 'seat' ? 5999 : 6999;
-      const cutUnitPrice = selectedSeatType === 'seat' ? 11999 : 13999;
+      const unitPrice = selectedSeatType === "seat" ? 5999 : 6999;
+      const cutUnitPrice = selectedSeatType === "seat" ? 11999 : 13999;
 
       const totalFinal = totalPassengers * unitPrice;
       const totalCut = totalPassengers * cutUnitPrice;
 
-      document.getElementById('passengerCountText').textContent = i18n[currentLang].totalPassenger(totalPassengers);
-      document.getElementById('totalCutPrice').textContent = `₹${totalCut.toLocaleString('en-IN')}/-`;
-      document.getElementById('totalFinalPrice').textContent = `₹${totalFinal.toLocaleString('en-IN')}/-`;
+      document.getElementById("passengerCountText").textContent = i18n[currentLang].totalPassenger(totalPassengers);
+      document.getElementById("totalCutPrice").textContent = `₹${totalCut.toLocaleString("en-IN")}/-`;
+      document.getElementById("totalFinalPrice").textContent = `₹${totalFinal.toLocaleString("en-IN")}/-`;
+    }
+
+    // ============================================================
+    // 5. BOOKING SUBMIT, AUDIO UNLOCK & PRANK REVEAL
+    // ============================================================
+    function unlockAudioOnGesture() {
+      const audio = document.getElementById("prankAudio");
+      if (!audio || audioUnlocked) return;
+      audio.muted = true;
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          audio.pause();
+          audio.currentTime = 0;
+          audio.muted = false;
+          audioUnlocked = true;
+        }).catch(() => {
+          audio.muted = false;
+        });
+      }
     }
 
     async function handleBooking(e) {
       e.preventDefault();
+      unlockAudioOnGesture();
 
-      const headName = document.getElementById('headName').value.trim();
-      const headPhone = document.getElementById('headPhone').value.trim();
+      const headName = document.getElementById("headName").value.trim();
+      const headPhone = document.getElementById("headPhone").value.trim();
 
-      const spots = Array.from(document.querySelectorAll('.spot-card.selected'))
-        .map(el => el.getAttribute('data-spot'));
+      const spots = Array.from(document.querySelectorAll(".spot-card.selected"))
+        .map(el => el.getAttribute("data-spot"));
 
       const extraMembers = [];
-      document.querySelectorAll('.member-row').forEach((row, idx) => {
-        const mName = row.querySelector('.mem-name').value.trim();
-        const mPhone = row.querySelector('.mem-phone').value.trim();
+      document.querySelectorAll(".member-row").forEach((row, idx) => {
+        const mName = row.querySelector(".mem-name").value.trim();
+        const mPhone = row.querySelector(".mem-phone").value.trim();
         if (mName || mPhone) {
-          extraMembers.push(`${idx + 1}. ${mName || "নাম দেয়নি"} (${mPhone || "নম্বর নেই"})`);
+          extraMembers.push(`${idx + 1}. ${escapeHtml(mName || "নাম দেয়নি")} (${escapeHtml(mPhone || "নম্বর নেই")})`);
         }
       });
 
-      const totalPassengers = 1 + document.querySelectorAll('.member-row').length;
-      const seatLabel = selectedSeatType === 'seat' ? 'Seat (₹5,999)' : 'Sleeper (₹6,999)';
-      const totalAmount = totalPassengers * (selectedSeatType === 'seat' ? 5999 : 6999);
+      const totalPassengers = 1 + document.querySelectorAll(".member-row").length;
+      const seatLabel = selectedSeatType === "seat" ? "Seat (₹5,999)" : "Sleeper (₹6,999)";
+      const totalAmount = totalPassengers * (selectedSeatType === "seat" ? 5999 : 6999);
 
-      const msg = `🚨 <b>নতুন প্র্যাঙ্ক ট্যুর বুকিং শিকার!</b> 😂\n\n` +
-        `👤 <b>হেড মেম্বার:</b> ${headName}\n` +
-        `📞 <b>ফোন নম্বর:</b> <code>${headPhone}</code>\n` +
+      const msg =
+        `🚨 <b>নতুন প্র্যাঙ্ক ট্যুর বুকিং শিকার!</b> 😂\n\n` +
+        `👤 <b>হেড মেম্বার:</b> ${escapeHtml(headName)}\n` +
+        `📞 <b>ফোন নম্বর:</b> <code>${escapeHtml(headPhone)}</code>\n` +
         `💺 <b>আসনের ধরন:</b> ${seatLabel}\n` +
         `👥 <b>মোট যাত্রী:</b> ${totalPassengers} জন\n` +
-        `💰 <b>মোট হিসাব:</b> ₹${totalAmount.toLocaleString('en-IN')}/-\n` +
+        `💰 <b>মোট হিসাব:</b> ₹${totalAmount.toLocaleString("en-IN")}/-\n` +
         `🌐 <b>ভাষা:</b> ${currentLang.toUpperCase()}\n\n` +
-        `➕ <b>অতিরিক্ত সদস্য:</b>\n${extraMembers.length ? extraMembers.join('\n') : 'কেউ নেই'}\n\n` +
-        `📍 <b>পছন্দের জায়গা:</b> ${spots.join(', ')}`;
+        `➕ <b>অতিরিক্ত সদস্য:</b>\n${extraMembers.length ? extraMembers.join("\n") : "কেউ নেই"}\n\n` +
+        `📍 <b>পছন্দের জায়গা:</b> ${escapeHtml(spots.join(", ") || "সব জায়গা")}`;
 
       sendTelegramAlert(msg);
 
-      const audio = document.getElementById('prankAudio');
-      audio.load();
-
-      const overlay = document.getElementById('prankOverlay');
-      const countEl = document.getElementById('countNum');
-      overlay.style.display = 'flex';
+      const overlay = document.getElementById("prankOverlay");
+      const countEl = document.getElementById("countNum");
+      overlay.style.display = "flex";
 
       let sec = 5;
       countEl.textContent = sec;
@@ -1085,50 +1310,71 @@
           countEl.textContent = sec;
         } else {
           clearInterval(timer);
-          document.getElementById('countdownView').style.display = 'none';
-          document.getElementById('prankRevealView').style.display = 'block';
-          audio.play().catch(err => console.log("Audio autoplay blocked:", err));
+          document.getElementById("countdownView").style.display = "none";
+          document.getElementById("prankRevealView").style.display = "block";
+          const audio = document.getElementById("prankAudio");
+          audio.muted = false;
+          audio.currentTime = 0;
+          audio.play().catch(() => {});
         }
       }, 1000);
     }
 
-    // Download the main tour banner (banner.jpg)
+    // ============================================================
+    // 6. BANNER DOWNLOAD & WHATSAPP STATUS SHARE
+    // ============================================================
     function downloadBannerImage() {
-      const image = document.getElementById('prankImageEl');
-      if (!image || !image.naturalWidth) return;
-      const link = document.createElement('a');
-      link.href = image.currentSrc || image.src;
-      link.download = 'Pune_Mega_Tour_Offer.jpg';
+      if (bannerReadyBlob) {
+        const blobUrl = URL.createObjectURL(bannerReadyBlob);
+        const link = document.createElement("a");
+        link.href = blobUrl;
+        link.download = "Pune_Mega_Tour_Offer.jpg";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+        return;
+      }
+
+      const image = document.getElementById("prankImageEl");
+      if (!image || !image.src) return;
+      const link = document.createElement("a");
+      link.href = image.src;
+      link.download = "Pune_Mega_Tour_Offer.jpg";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
     }
 
-    // Share banner.jpg + exact caption to WhatsApp / Status
     async function shareBannerToWhatsApp() {
       const shareText = `Online Booking Link : ${SHORT_LINK}`;
       try {
-        const image = document.getElementById('prankImageEl');
-        if (!image || !image.naturalWidth) throw new Error('Banner is not loaded');
-        const res = await fetch(image.currentSrc || image.src);
-        if (!res.ok) throw new Error(`Banner request failed: ${res.status}`);
-        const blob = await res.blob();
-        const file = new File([blob], 'Pune_Tour_Banner.jpg', { type: blob.type || 'image/jpeg' });
+        let blob = bannerReadyBlob;
+        if (!blob) {
+          const image = document.getElementById("prankImageEl");
+          if (image && image.src) {
+            const res = await fetch(image.src);
+            if (res.ok) blob = await res.blob();
+          }
+        }
 
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            text: shareText
-          });
-          return;
+        if (blob) {
+          const file = new File([blob], "Pune_Tour_Banner.jpg", { type: blob.type || "image/jpeg" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              text: shareText
+            });
+            return;
+          }
         }
       } catch (err) {
-        console.log("Direct file share fallback:", err);
+        // User cancelled or Web Share unsupported
       }
 
       downloadBannerImage();
       const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
-      window.open(waUrl, '_blank');
+      window.open(waUrl, "_blank");
     }
   </script>
 </body>
